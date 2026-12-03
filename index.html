@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2540">
+<meta name="color-scheme" content="light">
+<meta name="description" content="قاعدة بحثية لعلم الرجال: فهرسة التراجم والأسماء، والنصوص الأصلية، ومواضع المصادر، وشواهد الأقوال والتقييمات مع بيان حدود البيانات.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://shiaisnad.ru/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="علم الرجال — Shia Isnad">
+<meta property="og:title" content="قاعدة بيانات علم الرجال | التراجم والنصوص الأصلية">
+<meta property="og:description" content="قاعدة بحثية لفهرسة التراجم والأسماء والنصوص الأصلية ومواضع المصادر الرجالية.">
+<meta property="og:url" content="https://shiaisnad.ru/">
+<meta property="og:image" content="https://shiaisnad.ru/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="قاعدة بيانات علم الرجال — Shia Isnad">
+<meta name="twitter:description" content="فهرسة التراجم والنصوص الأصلية ومواضع المصادر الرجالية.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>قاعدة بيانات علم الرجال | التراجم والنصوص الأصلية — Shia Isnad</title>
+
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/app.css?v=20261203b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"علم الرجال — Shia Isnad","alternateName":"Shia Isnad Rijal Database","url":"https://shiaisnad.ru/","inLanguage":"ar","description":"قاعدة بحثية لفهرسة التراجم والأسماء والنصوص الأصلية ومواضع المصادر الرجالية."}</script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">ر</div>
+      <div class="brand-text">
+        <h1>علم الرجال</h1>
+        <span class="sub">Rijal Research</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="top-btn" id="btn-sort" type="button" aria-haspopup="true" aria-expanded="false" aria-label="ترتيب التراجم" title="ترتيب التراجم">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h12M3 18h6"/></svg>
+      </button>
+      <div class="sortmenu" id="sortmenu" role="menu">
+        <button type="button" role="menuitem" data-sort="default" class="on">الترتيب الأصلي</button>
+        <button type="button" role="menuitem" data-sort="name-az">الاسم (أ ← ي)</button>
+        <button type="button" role="menuitem" data-sort="name-za">الاسم (ي ← أ)</button>
+        <button type="button" role="menuitem" data-sort="sources-desc">الأكثر مصادر</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="searchwrap">
+    <div class="searchbox" id="searchbox">
+      <svg class="icon-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحث باسم، كنية، نسبة، لقب، نص..." aria-label="بحث عن راوٍ أو اسم أو مصدر" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="search" enterkeyhint="search" spellcheck="false">
+      <button class="clear-btn" id="search-clear" aria-label="مسح البحث" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="searchmeta">
+      <span><strong id="res-count">0</strong> نتيجة</span>
+      <span class="sep">·</span>
+      <span><strong id="total-count">0</strong> سجل</span>
+      <span class="sep">·</span>
+      <span><strong id="fav-count">0</strong> محفوظات</span>
+    </div>
+    <div class="seo-links"><a href="./catalog/">فهرس أسماء التراجم</a><span>·</span><a href="./methodology/">منهجية قاعدة البيانات</a></div>
+    <div class="statusline" id="statusline" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="filters" id="filters" role="group" aria-label="تصفية النتائج"></div>
+
+  <main class="main" id="main">
+    <section class="seo-intro">
+      <h2>قاعدة بيانات علم الرجال</h2>
+      <p>فهرس بحثي للأسماء والتراجم والمواضع المصدرية، مع عرض النصوص الأصلية وشواهد الأقوال المسجلة. تُعرض البيانات بوصفها مادة للفهرسة والمراجعة، لا أحكاماً نهائية مستقلة.</p>
+      <a href="./catalog/">تصفح فهرس التراجم والأسماء</a>
+    </section>
+    <div class="grid" id="list"></div>
+  </main>
+
+  <aside class="panel is-empty" id="panel" aria-hidden="true" aria-label="بطاقة الراوي">
+    <div class="panel-head">
+      <button class="back" id="close-panel" type="button" aria-label="رجوع">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="panel-title" id="panel-title"></div>
+      <button class="fav-btn" id="panel-fav" type="button" aria-label="حفظ" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      </button>
+    </div>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="التنقل">
+    <button class="tab on" data-tab="search" role="tab" aria-selected="true" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>البحث</span>
+    </button>
+    <button class="tab" data-tab="grades" role="tab" aria-selected="false" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <span>الأقوال</span>
+    </button>
+    <button class="tab" data-tab="sources" role="tab" aria-selected="false" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16a2 2 0 0 0 2 2h14V6a2 2 0 0 0-2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      <span>عن القاعدة</span>
+    </button>
+    <button class="tab" data-tab="fav" role="tab" aria-selected="false" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      <span>المحفوظات</span>
+    </button>
+  </nav>
+</div>
+
+<script src="./js/app.js?v=20261203b"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('service-worker.js').catch(function (e) { console.warn('SW registration failed', e); });
+  });
+}
+</script>
+</body>
+</html>
