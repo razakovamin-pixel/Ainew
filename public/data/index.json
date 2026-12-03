@@ -1,8 +1,0 @@
-{
-  "dataVersion": "a77da74cf9a91cef",
-  "transmittersMeta": "transmitters/meta.json",
-  "integrityManifest": "transmitters/integrity.json",
-  "transmitterChunks": "transmitters/{id}.json",
-  "transmitterIndexes": "transmitters/index-{id}.json",
-  "transmitterSearchIndexes": "transmitters/search-{id}.json"
-}
